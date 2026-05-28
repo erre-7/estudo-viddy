@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa de Potencial CX | Viddy</title>
+<meta name="description" content="Estudo Cloud Humans sobre o potencial de IA no atendimento da Viddy.">
+<meta property="og:title" content="Mapa de Potencial CX | Viddy">
+<meta property="og:description" content="Como a Cloud Humans pode operar suporte da Viddy nas três frentes: lojista, consumidor final e entregador.">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --bg: #0B0F1A;
+    --bg-2: #11172A;
+    --surface: #161D33;
+    --surface-2: #1B2440;
+    --border: rgba(255,255,255,0.08);
+    --text: #ECEFF7;
+    --text-dim: #A7B0C9;
+    --text-muted: #6F7A99;
+    --accent: #5B8CFF;
+    --accent-2: #7CF2C1;
+    --warn: #FFB661;
+    --radius: 14px;
+    --shadow: 0 8px 30px rgba(0,0,0,0.35);
+    --maxw: 1080px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .container { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+  /* TOP BAR */
+  .topbar { padding: 22px 0; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: rgba(11,15,26,0.85); backdrop-filter: blur(10px); z-index: 10; }
+  .topbar .row { display: flex; align-items: center; justify-content: space-between; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; letter-spacing: 0.2px; }
+  .logo-mark { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: inline-block; }
+  .tag-soft { font-size: 12px; color: var(--text-dim); padding: 6px 10px; border: 1px solid var(--border); border-radius: 999px; }
+
+  /* HERO */
+  .hero { padding: 80px 0 56px; border-bottom: 1px solid var(--border); }
+  .eyebrow { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 18px; font-weight: 600; }
+  h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.08; margin: 0 0 22px; font-weight: 700; letter-spacing: -0.02em; }
+  .subhead { font-size: 19px; color: var(--text-dim); max-width: 780px; }
+  .hero-meta { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+  .bdr-card { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); }
+  .bdr-avatar { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: flex; align-items: center; justify-content: center; font-weight: 700; color: #0B0F1A; font-size: 16px; overflow: hidden; }
+  .bdr-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .bdr-name { font-weight: 600; font-size: 14px; }
+  .bdr-role { font-size: 12px; color: var(--text-dim); }
+  .bdr-links { display: flex; gap: 10px; font-size: 12px; color: var(--text-dim); margin-top: 4px; }
+  .bdr-links a { color: var(--text-dim); }
+
+  /* SECTION */
+  section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+  .section-eyebrow { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-2); font-weight: 600; }
+  h2 { font-size: clamp(28px, 3.6vw, 38px); margin: 10px 0 32px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; }
+
+  /* PRIORIDADES */
+  .priorities { display: grid; gap: 20px; }
+  .priority-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 28px; }
+  .priority-num { display: inline-flex; width: 36px; height: 36px; border-radius: 10px; background: var(--surface-2); color: var(--accent-2); align-items: center; justify-content: center; font-weight: 700; margin-bottom: 14px; }
+  .priority-title { font-size: 22px; font-weight: 700; margin: 0 0 14px; line-height: 1.25; }
+  .priority-card p { color: var(--text-dim); margin: 0 0 12px; font-size: 16px; }
+  .priority-card p:last-child { margin-bottom: 0; }
+
+  /* CASOS DE USO */
+  .cases { display: grid; gap: 24px; }
+  .case-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .case-head { padding: 24px 28px; border-bottom: 1px solid var(--border); }
+  .case-title { font-size: 20px; font-weight: 700; margin: 0 0 8px; }
+  .case-scenario { color: var(--text-dim); margin: 0; font-size: 15px; }
+  .case-body { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .case-col { padding: 24px 28px; }
+  .case-col + .case-col { border-left: 1px solid var(--border); }
+  .case-col h4 { margin: 0 0 12px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; }
+  .case-col.without h4 { color: var(--warn); }
+  .case-col.with h4 { color: var(--accent-2); }
+  .case-col p { margin: 0; color: var(--text-dim); font-size: 15px; line-height: 1.55; }
+  .case-anchor { padding: 16px 28px; background: var(--surface-2); font-size: 13px; color: var(--text-dim); display: flex; align-items: center; gap: 10px; }
+  .anchor-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-2); display: inline-block; }
+
+  /* BUSINESS CASE */
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 32px; }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 20px; }
+  .kpi-label { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
+  .kpi-value { font-size: 30px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+  .kpi-note { font-size: 12px; color: var(--text-muted); margin-top: 8px; }
+
+  .callout { background: linear-gradient(135deg, rgba(91,140,255,0.15), rgba(124,242,193,0.10)); border: 1px solid rgba(124,242,193,0.25); border-radius: var(--radius); padding: 28px; margin-bottom: 32px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .callout-headline { font-size: 19px; font-weight: 600; margin: 0; max-width: 640px; }
+  .callout-stat { font-size: 32px; font-weight: 700; color: var(--accent-2); white-space: nowrap; }
+
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 32px; }
+  th, td { padding: 16px 20px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; background: var(--surface-2); }
+  td { font-size: 15px; color: var(--text-dim); }
+  tr:last-child td { border-bottom: none; }
+  tr.tier-highlight { background: rgba(124,242,193,0.08); }
+  tr.tier-highlight td { color: var(--text); font-weight: 600; }
+  .tier-tag { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--accent-2); color: #0B0F1A; margin-left: 8px; letter-spacing: 0.02em; }
+
+  .comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px; }
+  .comp-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+  .comp-label { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
+  .comp-value { font-size: 32px; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.01em; }
+  .comp-value.human { color: var(--warn); }
+  .comp-value.ai { color: var(--accent-2); }
+  .comp-note { font-size: 13px; color: var(--text-dim); }
+
+  .calc { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 0; }
+  .calc-row { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 16px; padding: 16px 24px; border-bottom: 1px solid var(--border); align-items: baseline; }
+  .calc-row:last-child { border-bottom: none; background: rgba(124,242,193,0.06); }
+  .calc-step { font-size: 14px; font-weight: 600; }
+  .calc-val { font-size: 18px; font-weight: 700; color: var(--accent-2); }
+  .calc-row:last-child .calc-val { color: var(--text); font-size: 22px; }
+  .calc-src { font-size: 12px; color: var(--text-muted); }
+
+  /* CASES REFERENCED */
+  .cases-ref { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .case-pill { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+  .case-pill-name { font-weight: 700; margin-bottom: 4px; }
+  .case-pill-text { font-size: 13px; color: var(--text-dim); }
+  .case-pill a { font-size: 12px; color: var(--accent); margin-top: 10px; display: inline-block; }
+
+  /* HOW THIS WAS GENERATED */
+  .how-generated { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; }
+  .how-generated h3 { margin: 0 0 12px; font-size: 18px; }
+  .how-generated p { color: var(--text-dim); font-size: 15px; margin: 0 0 10px; }
+
+  /* FOOTER */
+  footer { padding: 56px 0 80px; }
+  .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 28px; }
+  .footer-meta { font-size: 12px; color: var(--text-muted); }
+
+  @media (max-width: 900px) {
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .case-body { grid-template-columns: 1fr; }
+    .case-col + .case-col { border-left: none; border-top: 1px solid var(--border); }
+    .comparison { grid-template-columns: 1fr; }
+    .calc-row { grid-template-columns: 1fr; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container row">
+    <div class="logo">
+      <span class="logo-mark"></span>
+      <span>Cloud Humans</span>
+    </div>
+    <div class="tag-soft">Mapa de Potencial CX · Viddy</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">Mapa de Potencial CX</div>
+    <h1>Viddy: três frentes de suporte (lojista, consumidor, motoboy) operando em um time só.</h1>
+    <p class="subhead">A Viddy roda em cima de três operações ao mesmo tempo. Lojista que vende pelo WhatsApp, consumidor final que quer rastrear pedido em 2 horas e motoboy que pega ordem de entrega no app. O time de suporte recebe tudo isso na mesma fila, com SLAs e contextos diferentes. Esse estudo mapeia onde a IA da Cloud Humans encaixa em cada uma dessas frentes.</p>
+
+    <div class="hero-meta">
+      <div class="bdr-card">
+        <div class="bdr-avatar">
+          <img src="https://media.licdn.com/dms/image/v2/D4D03AQGXx-M_5vLEog/profile-displayphoto-scale_400_400/B4DZzlZHDQJsAg-/0/1773375092021?e=1781136000&v=beta&t=kls7dcvC_0CJf6QCdAn89UD5o8H-C_HAY9ziGD5JOQo" alt="Arthur Monteiro" onerror="this.style.display='none';this.parentNode.textContent='AM';">
+        </div>
+        <div>
+          <div class="bdr-name">Arthur Monteiro</div>
+          <div class="bdr-role">Especialista em IA para CX · Cloud Humans</div>
+          <div class="bdr-links">
+            <a href="https://www.linkedin.com/in/arthur-monteiro-a26453164/" target="_blank">LinkedIn</a>
+            <span>·</span>
+            <a href="mailto:arthur@cloudhumans.com">arthur@cloudhumans.com</a>
+          </div>
+        </div>
+      </div>
+      <div class="tag-soft">Estudo gerado em 28 de maio de 2026</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-eyebrow">3 prioridades</div>
+    <h2>Onde a IA precisa entrar primeiro</h2>
+
+    <div class="priorities">
+      <div class="priority-card">
+        <span class="priority-num">1</span>
+        <h3 class="priority-title">Três bocas de chamado entrando na mesma fila</h3>
+        <p>O produto da Viddy serve lojista, consumidor final e entregador ao mesmo tempo. Lojista pergunta sobre conciliação, antifraude, configuração de link de pagamento. Consumidor final pergunta cadê o pedido, quer trocar produto, abrir reclamação. Motoboy pergunta sobre pagamento da corrida, problema de rota, app travando. Cada persona tem SLA diferente, urgência diferente e contexto diferente, mas hoje provavelmente caem todas na mesma fila.</p>
+        <p>Um agente de IA bem treinado faz a triagem antes do humano, identifica de qual persona é a mensagem, puxa o contexto certo (venda, pedido, corrida) e resolve sozinho o que dá pra resolver. A Conta Simples conseguiu 70% de resolução pela IA fazendo exatamente esse trabalho de roteamento por contexto em um produto SaaS B2B.</p>
+      </div>
+
+      <div class="priority-card">
+        <span class="priority-num">2</span>
+        <h3 class="priority-title">WhatsApp é canal de venda e canal de suporte ao mesmo tempo</h3>
+        <p>A proposta de valor da Viddy é fazer o lojista vender pelo WhatsApp com link de pagamento, antifraude e logística embarcada. Isso significa que a mesma janela de conversa do cliente final com o lojista é o canal onde aparecem dúvidas de produto, problemas de entrega e disputa de pagamento. O lojista vira o primeiro atendente sem treinamento, sem script e sem ferramenta.</p>
+        <p>Quando esse atendimento vai pra um time central do Viddy, ele chega sem contexto e sem padrão. O case da Kenlo mostra o efeito de colocar IA nesse meio do caminho: tempo de resposta caiu de 6 horas pra 20 segundos quando a IA passou a responder primeiro com o contexto carregado da plataforma.</p>
+      </div>
+
+      <div class="priority-card">
+        <span class="priority-num">3</span>
+        <h3 class="priority-title">Operação de motoboys precisa de cobertura 24/7</h3>
+        <p>Marketplace de entrega não para. Motoboy quer respaldo na hora em que o pedido trava, em que o cliente não atende, em que o pagamento da corrida não cai. Cada hora sem resposta é uma corrida perdida e um entregador desmotivado. O Linus, que é marketplace de serviços com app próprio, saiu de modo bombeiro pra 92% de CSAT e 60% de retenção quando colocou IA na frente do plantão.</p>
+        <p>Pra Viddy, isso significa cobrir as horas em que o time humano não está, com IA respondendo as perguntas operacionais mais repetidas (status do pagamento da corrida, como reportar problema, como cancelar) e só escalando o que é exceção real.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-eyebrow">3 casos de uso</div>
+    <h2>O que o agente Cloud Humans resolve sozinho</h2>
+
+    <div class="cases">
+      <div class="case-card">
+        <div class="case-head">
+          <h3 class="case-title">Status de pedido em tempo real para o consumidor final</h3>
+          <p class="case-scenario">Cliente que comprou no WhatsApp pergunta se o pedido tá saindo, se o motoboy já foi, se vai chegar nas 2 horas prometidas.</p>
+        </div>
+        <div class="case-body">
+          <div class="case-col without">
+            <h4>Sem Cloud Humans</h4>
+            <p>Lojista recebe a pergunta no WhatsApp e precisa entrar no painel Viddy, olhar status da corrida, voltar pro WhatsApp do cliente, digitar a resposta. Se for fora do horário comercial do lojista, o cliente fica no escuro.</p>
+          </div>
+          <div class="case-col with">
+            <h4>Com Cloud Humans</h4>
+            <p>O agente Cloud Humans conecta no backend Viddy, identifica o pedido pelo número de telefone do cliente, lê o status da corrida em tempo real e responde direto no canal: seu pedido saiu da loja às 14h12, motoboy João, previsão de chegada 14h45. Sem lojista no meio, sem espera.</p>
+          </div>
+        </div>
+        <div class="case-anchor"><span class="anchor-dot"></span> Kenlo: tempo de resposta caiu de 6h para 20s com IA respondendo primeiro</div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-head">
+          <h3 class="case-title">Onboarding e configuração para lojista novo</h3>
+          <p class="case-scenario">Lojista acabou de entrar no Viddy e tem dúvidas operacionais: como gerar primeiro link de pagamento, como ativar antifraude, como conectar WhatsApp Business, como cadastrar produto.</p>
+        </div>
+        <div class="case-body">
+          <div class="case-col without">
+            <h4>Sem Cloud Humans</h4>
+            <p>Lojista manda mensagem no canal de suporte, espera resposta, tenta de novo, abandona. Muitos não chegam até a primeira venda porque travam na configuração inicial.</p>
+          </div>
+          <div class="case-col with">
+            <h4>Com Cloud Humans</h4>
+            <p>O agente Cloud Humans guia o lojista passo a passo, abre as telas certas no painel, responde com print, valida que cada etapa foi concluída e só passa pra humano se aparecer algo fora do fluxo padrão. A Contraktor coloca isso em 15 segundos no primeiro atendimento e atinge 75% de resolução pela IA.</p>
+          </div>
+        </div>
+        <div class="case-anchor"><span class="anchor-dot"></span> Contraktor: 75% de resolução pela IA em onboarding de SaaS B2B</div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-head">
+          <h3 class="case-title">Suporte ao motoboy durante a corrida</h3>
+          <p class="case-scenario">Motoboy aceitou a corrida, está no caminho e bate algum problema: cliente não atende, endereço errado, produto frágil, dúvida de pagamento da corrida.</p>
+        </div>
+        <div class="case-body">
+          <div class="case-col without">
+            <h4>Sem Cloud Humans</h4>
+            <p>Motoboy abre chamado no app ou liga pro suporte. Se for fora do horário, fica sem resposta. A corrida pode ser perdida, o lojista fica sem entrega e o cliente fica sem pedido.</p>
+          </div>
+          <div class="case-col with">
+            <h4>Com Cloud Humans</h4>
+            <p>O agente Cloud Humans atende o motoboy no canal nativo, identifica a corrida pelo ID e pelo histórico recente, valida o endereço com o lojista automaticamente, libera o cancelamento quando o cliente realmente não atende e registra tudo pra conciliação. O Linus tirou o time humano do modo bombeiro fazendo justamente esse tipo de cobertura.</p>
+          </div>
+        </div>
+        <div class="case-anchor"><span class="anchor-dot"></span> Linus: 92% CSAT e 60% retenção depois da IA cobrir as exceções operacionais</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-eyebrow">Business case</div>
+    <h2>O tamanho da oportunidade pra Viddy</h2>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="kpi-label">Lojistas ativos</div>
+        <div class="kpi-value">~5 mil</div>
+        <div class="kpi-note">Estimativa por porte da operação e funding</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Tickets mensais</div>
+        <div class="kpi-value">~12 mil</div>
+        <div class="kpi-note">Lojistas + consumidores + motoboys somados</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Automatizável pela IA</div>
+        <div class="kpi-value">70-80%</div>
+        <div class="kpi-note">Faixa Cloud Humans em SaaS B2B e marketplaces</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Crescimento sem novo headcount</div>
+        <div class="kpi-value">+4x</div>
+        <div class="kpi-note">Capacidade com IA cobrindo 75% dos tickets</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p class="callout-headline">Cada 1.000 lojistas geram cerca de 2.500 tickets/mês entre todas as personas.</p>
+      <div class="callout-stat">+4x capacidade</div>
+    </div>
+
+    <h3 style="font-size: 18px; margin: 0 0 16px;">Tabela oficial de pricing Cloud Humans</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Faixa de atendimentos resolvidos pela IA</th>
+          <th>Valor por atendimento</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Até 4.999</td>
+          <td>R$ 3,89</td>
+        </tr>
+        <tr>
+          <td>De 5.000 até 9.999</td>
+          <td>R$ 3,68</td>
+        </tr>
+        <tr class="tier-highlight">
+          <td>De 10.000 até 24.999 <span class="tier-tag">faixa da Viddy</span></td>
+          <td>R$ 3,31</td>
+        </tr>
+        <tr>
+          <td>De 25.000 até 49.999</td>
+          <td>R$ 2,61</td>
+        </tr>
+        <tr>
+          <td>Acima de 50.000</td>
+          <td>R$ 2,42</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-size: 18px; margin: 0 0 16px;">Comparativo ticket a ticket</h3>
+    <div class="comparison">
+      <div class="comp-card">
+        <div class="comp-label">Humano (e-commerce / marketplace BR)</div>
+        <div class="comp-value human">R$ 8 a R$ 15</div>
+        <div class="comp-note">Considera salário, encargos, supervisão, ferramentas e rotatividade.</div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-label">IA Cloud Humans (faixa da Viddy)</div>
+        <div class="comp-value ai">R$ 3,31</div>
+        <div class="comp-note">Aplicado retroativo na faixa. Atendimento com humano não é cobrado.</div>
+      </div>
+    </div>
+
+    <h3 style="font-size: 18px; margin: 0 0 16px;">Modelo de cálculo</h3>
+    <div class="calc">
+      <div class="calc-row">
+        <div class="calc-step">Tickets mensais totais</div>
+        <div class="calc-val">12.000</div>
+        <div class="calc-src">Estimativa por porte da operação</div>
+      </div>
+      <div class="calc-row">
+        <div class="calc-step">Resolvidos pela IA (75%)</div>
+        <div class="calc-val">9.000</div>
+        <div class="calc-src">Benchmark Cloud Humans SaaS B2B</div>
+      </div>
+      <div class="calc-row">
+        <div class="calc-step">Custo por ticket IA</div>
+        <div class="calc-val">R$ 3,31</div>
+        <div class="calc-src">Tabela oficial Cloud Humans, faixa 10k a 25k</div>
+      </div>
+      <div class="calc-row">
+        <div class="calc-step">Custo mensal IA</div>
+        <div class="calc-val">R$ 29.790</div>
+        <div class="calc-src">9.000 vezes R$ 3,31</div>
+      </div>
+      <div class="calc-row">
+        <div class="calc-step">Custo mensal humano equivalente</div>
+        <div class="calc-val">R$ 72 mil a R$ 135 mil</div>
+        <div class="calc-src">9.000 vezes R$ 8 a R$ 15</div>
+      </div>
+      <div class="calc-row">
+        <div class="calc-step"><strong>Economia mensal estimada</strong></div>
+        <div class="calc-val">R$ 42 mil a R$ 105 mil</div>
+        <div class="calc-src">Diferença entre custo humano e custo IA pra mesma resolução</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-eyebrow">Referências</div>
+    <h2>Cases Cloud Humans que sustentam esse estudo</h2>
+    <div class="cases-ref">
+      <div class="case-pill">
+        <div class="case-pill-name">Kenlo</div>
+        <div class="case-pill-text">Tempo de resposta de 6h para 20s</div>
+        <a href="https://cloudhumans.com/case/case-kenlo-ia-atendimento" target="_blank">Ver case</a>
+      </div>
+      <div class="case-pill">
+        <div class="case-pill-name">Contraktor</div>
+        <div class="case-pill-text">75% de resolução pela IA em SaaS B2B</div>
+        <a href="https://cloudhumans.com/case/case-contraktor-ia-atendimento" target="_blank">Ver case</a>
+      </div>
+      <div class="case-pill">
+        <div class="case-pill-name">Linus</div>
+        <div class="case-pill-text">92% CSAT em marketplace de serviços</div>
+        <a href="https://cloudhumans.com/case/case-linus-ia-atendimento" target="_blank">Ver case</a>
+      </div>
+      <div class="case-pill">
+        <div class="case-pill-name">Conta Simples</div>
+        <div class="case-pill-text">70% resolvido pela IA com triagem por contexto</div>
+        <a href="https://cloudhumans.com/case/case-conta-simples-ia-atendimento" target="_blank">Ver case</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-eyebrow">Como esse estudo foi gerado</div>
+    <h2>Transparência sobre o processo</h2>
+    <div class="how-generated">
+      <h3>Arthur Monteiro montou esse estudo a partir de dados públicos.</h3>
+      <p>As fontes foram o site da Viddy (viddy.com.br e site.viddy.com.br), o perfil oficial no LinkedIn, a cobertura de imprensa sobre o investimento da Domo Invest (R$ 1 milhão em rodada com Bossanova e Urca Angels), e os apps da Viddy publicados na App Store e Google Play.</p>
+      <p>As estimativas de volume são proxy baseadas em porte da operação e funding declarado. A faixa de retenção 70-80% é indicativa, baseada em clientes Cloud Humans em SaaS B2B e marketplaces similares. Pode variar conforme operação real.</p>
+      <p>Os cases Cloud Humans referenciados (Kenlo, Contraktor, Linus, Conta Simples) estão linkados no estudo e podem ser consultados em <a href="https://cloudhumans.com/cases" target="_blank">cloudhumans.com/cases</a>.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="logo">
+      <span class="logo-mark"></span>
+      <span>Cloud Humans</span>
+    </div>
+    <div class="footer-row">
+      <div class="bdr-card">
+        <div class="bdr-avatar">
+          <img src="https://media.licdn.com/dms/image/v2/D4D03AQGXx-M_5vLEog/profile-displayphoto-scale_400_400/B4DZzlZHDQJsAg-/0/1773375092021?e=1781136000&v=beta&t=kls7dcvC_0CJf6QCdAn89UD5o8H-C_HAY9ziGD5JOQo" alt="Arthur Monteiro" onerror="this.style.display='none';this.parentNode.textContent='AM';">
+        </div>
+        <div>
+          <div class="bdr-name">Arthur Monteiro</div>
+          <div class="bdr-role">Especialista em IA para CX · Cloud Humans</div>
+          <div class="bdr-links">
+            <a href="https://www.linkedin.com/in/arthur-monteiro-a26453164/" target="_blank">LinkedIn</a>
+            <span>·</span>
+            <a href="mailto:arthur@cloudhumans.com">arthur@cloudhumans.com</a>
+            <span>·</span>
+            <a href="https://cloudhumans.com/agendar-demo" target="_blank">Agendar conversa</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-meta">Estudo gerado em 28 de maio de 2026 · Mapa de Potencial CX · Viddy</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
